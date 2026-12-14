@@ -311,6 +311,54 @@ table.cmpt { width: 100%; border-collapse: collapse; font-size: 13px; }
 .login h2 { font-family: var(--font-display); font-stretch: 75%; font-weight: 900; font-size: 32px; line-height: 1.05; margin: 0; }
 .login p { margin: 0; color: var(--ink-2); }
 .login .btn { justify-self: start; font-size: 16px; padding: 10px 18px; }
+/* treino */
+.tr-sub { margin-bottom: 14px; }
+.tr-days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: 0 0 14px; max-width: 460px; }
+.tr-days .wd b { font-size: 16px; }
+.tr-sum { display: flex; gap: 10px 16px; align-items: baseline; flex-wrap: wrap; margin: 0 0 14px; font-size: 14px; color: var(--ink-2); }
+.tr-sum b { font-family: var(--font-display); font-stretch: 80%; font-weight: 850; font-size: 22px; color: var(--ink); }
+.tr-ex { background: var(--surface); border: 1.5px solid var(--ink); border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; display: grid; gap: 8px; max-width: 640px; }
+.tr-ex.complete { border-color: var(--line); }
+.tr-ex-h { display: flex; gap: 8px; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
+.tr-ex-h h3 { font-family: var(--font-display); font-stretch: 80%; font-weight: 800; font-size: 19px; margin: 0; line-height: 1.15; }
+.tr-ord { color: var(--muted); font-weight: 700; margin-right: 4px; }
+.tr-unit { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); border: 1px solid currentColor; border-radius: 3px; padding: 0 5px; white-space: nowrap; }
+.tr-meta { margin: 0; font-size: 13.5px; color: var(--ink-2); display: grid; gap: 2px; }
+.tr-meta span b { font-weight: 700; color: var(--ink); }
+.tr-sets { display: grid; gap: 6px; }
+.tr-set { display: grid; grid-template-columns: 20px minmax(0, 78px) auto 10px minmax(0, 60px) auto minmax(0, 56px) 1fr; gap: 6px; align-items: center; }
+.tr-set .n { font-weight: 700; color: var(--muted); text-align: right; }
+.tr-set .u { font-size: 12px; color: var(--muted); }
+.tr-set input[type="text"] { font-size: 16px; padding: 7px 6px; text-align: right; width: 100%; }
+.tr-set .rir { font-size: 13px; }
+.tr-set.done input[type="text"] { background: var(--soft); border-color: transparent; }
+.tr-ok { justify-self: end; min-width: 46px; min-height: 40px; font-size: 18px; line-height: 1; }
+.tr-set.done .tr-ok { background: var(--ink); color: var(--paper); }
+.tr-foot { display: flex; gap: 8px 14px; align-items: center; flex-wrap: wrap; justify-content: space-between; font-size: 13px; color: var(--ink-2); }
+.tr-up { color: var(--fat); font-weight: 700; }
+.tr-down { color: var(--crit); font-weight: 700; }
+.tr-list { display: grid; gap: 0; border-top: 3px solid var(--ink); background: var(--surface); max-width: 760px; }
+.tr-row { display: grid; grid-template-columns: minmax(0, 1fr) 130px 92px; gap: 10px; align-items: center; padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; background: transparent; border-left: 0; border-right: 0; border-top: 0; cursor: pointer; width: 100%; }
+.tr-row:hover { background: var(--soft); }
+.tr-row .nm { font-weight: 600; }
+.tr-row .nm small, .tr-row .vl small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+.tr-row .vl { text-align: right; font-family: var(--font-display); font-stretch: 85%; font-weight: 800; font-size: 18px; }
+.tr-row svg { display: block; width: 100%; height: 34px; }
+.tr-chart { background: var(--surface); border-top: 3px solid var(--ink); padding: 8px 6px 4px; max-width: 760px; }
+.tr-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.tr-plan { display: grid; gap: 18px; max-width: 900px; }
+.tr-plan h3 { font-family: var(--font-display); font-stretch: 80%; font-weight: 800; font-size: 20px; margin: 0 0 4px; }
+.tr-prow { display: grid; grid-template-columns: minmax(0, 1fr) 120px 56px 56px 70px; gap: 6px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.tr-prow.head { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--ink); }
+.tr-prow input[type="text"] { width: 100%; }
+.tr-prow .num { text-align: right; }
+@media (max-width: 560px) {
+  .tr-set { grid-template-columns: 18px minmax(0, 1fr) auto 10px minmax(0, 52px) minmax(0, 46px) auto; }
+  .tr-set .u.r { display: none; }
+  .tr-row { grid-template-columns: minmax(0, 1fr) 90px 76px; }
+  .tr-prow { grid-template-columns: minmax(0, 1fr) 46px 46px 58px; }
+  .tr-prow .unit { display: none; }
+}
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
@@ -329,6 +377,7 @@ table.cmpt { width: 100%; border-collapse: collapse; font-size: 13px; }
       <button id="logoutBtn" class="btn small" type="button" hidden>Sair</button>
     </div>
     <nav class="tabs" aria-label="Seções">
+      <a href="#treino" data-v="treino">Treino</a>
       <a href="#plano" data-v="plano">Plano</a>
       <a href="#diario" data-v="diario">Diário</a>
       <a href="#evolucao" data-v="evolucao">Evolução</a>
@@ -608,7 +657,7 @@ const GraphDB = (() => {
 <script>
 (() => {
 'use strict';
-const VIEWS = ['plano', 'diario', 'evolucao', 'alimentos'];
+const VIEWS = ['plano', 'diario', 'evolucao', 'alimentos', 'treino'];
 const MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 const WD = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
 const NF0 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
@@ -624,9 +673,11 @@ const cycleSel = document.getElementById('cycleSel');
 
 const S = {
   foods: [], F: {}, cycles: [], days: {},
-  loaded: { foods: false, cycles: false, days: false },
+  loaded: { foods: false, cycles: false, days: false, tcat: false, tpl: false, tsess: false },
+  tr: { cat: [], planos: [], sess: {} },
+  trUi: { sub: 'hoje', date: todayStr(), wd: null, draft: {}, extra: {}, ex: null, imp: null },
   mode: 'loading', ready: false, saveError: null,
-  view: VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'plano',
+  view: VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : (VIEWS.includes(lsGet('pa.view')) ? lsGet('pa.view') : 'plano'),
   cycleId: null, editing: false, sim: { opt: {}, sub: {} }, openSubs: new Set(),
   newCycle: null, confirm: null, saveDraft: null, cmp: {}, eqHint: {}, taco: null,
   date: todayStr(), ex: { food: '', g: '' },
@@ -866,6 +917,37 @@ function subscribe() {
     if (same(next, S.days)) return afterData(false);
     S.days = next; afterData(true);
   }, onSubErr));
+  unsubs.push(db.doc('treino/catalogo').onSnapshot(snap => {
+    if (isPending('treino/catalogo')) return;
+    const list = snap.exists ? clone(snap.data().list || []) : [];
+    S.loaded.tcat = true;
+    if (same(list, S.tr.cat)) return afterData(false);
+    S.tr.cat = list; afterData(true);
+  }, onSubErr));
+  unsubs.push(db.collection('treino/planos').onSnapshot(qs => {
+    const next = [];
+    qs.docs.forEach(d => {
+      if (isPending('treino/planos/' + d.id)) { const loc = S.tr.planos.find(p => p.id === d.id); if (loc) next.push(loc); return; }
+      next.push(clone(d.data()));
+    });
+    S.tr.planos.forEach(p => { if (isPending('treino/planos/' + p.id) && !next.includes(p)) next.push(p); });
+    S.loaded.tpl = true;
+    if (same(next, S.tr.planos)) return afterData(false);
+    S.tr.planos = next; afterData(true);
+  }, onSubErr));
+  unsubs.push(db.collection('treino/sessoes').onSnapshot(qs => {
+    const next = {};
+    qs.docs.forEach(d => {
+      if (isPending('treino/sessoes/' + d.id)) { if (S.tr.sess[d.id]) next[d.id] = S.tr.sess[d.id]; return; }
+      next[d.id] = clone(d.data());
+    });
+    for (const k in S.tr.sess) if (isPending('treino/sessoes/' + k)) next[k] = S.tr.sess[k];
+    const first = !S.loaded.tsess;
+    S.loaded.tsess = true;
+    if (first) { S.tr.sess = next; trReconcile(); return afterData(true); }
+    if (same(next, S.tr.sess)) return afterData(false);
+    S.tr.sess = next; afterData(true);
+  }, onSubErr));
 }
 function loginMsg(r) {
   const d = r.description || '';
@@ -892,15 +974,15 @@ async function initDb() {
   catch (e) {
     if (e.code === 'revoked') { S.authMsg = 'Sua sessão com a Microsoft expirou. Entre de novo.'; showLogin(); return; }
     if (e.code === 'forbidden') { S.authMsg = e.message + ' Entre de novo e aceite o acesso à pasta do app.'; showLogin(); return; }
-    S.dbError = e.message; S.mode = 'memory'; S.loaded = { foods: true, cycles: true, days: true }; afterData(true); return;
+    S.dbError = e.message; S.mode = 'memory'; S.loaded = { foods: true, cycles: true, days: true, tcat: true, tpl: true, tsess: true }; afterData(true); return;
   }
   S.mode = 'db'; setSync();
   subscribe();
-  setTimeout(() => { if (!S.ready) { S.loaded = { foods: true, cycles: true, days: true }; afterData(true); } }, 10000);
+  setTimeout(() => { if (!S.ready) { S.loaded = { foods: true, cycles: true, days: true, tcat: true, tpl: true, tsess: true }; afterData(true); } }, 10000);
 }
 function afterData(changed) {
   if (!S.ready) {
-    if (!(S.loaded.foods && S.loaded.cycles && S.loaded.days)) return;
+    if (!(S.loaded.foods && S.loaded.cycles && S.loaded.days && S.loaded.tcat && S.loaded.tpl && S.loaded.tsess)) return;
     S.ready = true;
     const saved = lsGet('plano.cycleId');
     const c = (saved && cycById(saved)) || cycleForDate(todayStr()) || lastNonDraft() || S.cycles[S.cycles.length - 1] || null;
@@ -941,6 +1023,7 @@ function render() {
   if (S.view === 'plano') html = vPlan();
   else if (S.view === 'diario') html = vDiary();
   else if (S.view === 'evolucao') html = vEvo();
+  else if (S.view === 'treino') html = vTreino();
   else html = vFoods();
   viewEl.innerHTML = banner + html;
   if (fid) {
@@ -952,6 +1035,8 @@ function render() {
 }
 function renderHeader() {
   document.querySelectorAll('.tabs a').forEach(a => { if (a.dataset.v === S.view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  lsSet('pa.view', S.view);
+  { const hide = S.view === 'treino', cl = document.querySelector('label[for="cycleSel"]'); cycleSel.hidden = hide; if (cl) cl.hidden = hide; }
   const list = S.cycles.slice().sort((a, b) => (b.start || '').localeCompare(a.start || ''));
   const opts = list.length ? list.map(c => `<option value="${esc(c.id)}"${c.id === S.cycleId ? ' selected' : ''}>${c.draft ? 'Rascunho · ' : ''}${esc(c.name)}${c.start ? ' · ' + fmtDM(c.start) + (c.end ? '–' + fmtDM(c.end) : ' →') : ''}</option>`).join('') : '<option value="">Nenhum ciclo</option>';
   if (cycleSel.innerHTML !== opts) cycleSel.innerHTML = opts;
@@ -1601,6 +1686,356 @@ function saveDay() {
   doc.updated = new Date().toISOString();
   queueSave('days/' + d, doc);
 }
+/* ---------- treino ---------- */
+/* Dados no OneDrive (dados/treino/):
+   catalogo.json      → { list: [ {id, name, unit, bw, extra, track} ] }   bw: soma o peso do corpo (do Diário) à carga
+   planos/<id>.json   → { id, name, start, days: { "1": [ {ex, sets, reps, load} ], …, "5": […] } }   1 = segunda
+   sessoes/<data>.json → { date, plano, wd, sets: { <exId>: [ {kg, reps, rir} | null ] }, updated }
+   Indicador de progresso: 1RM estimado pela fórmula de Epley, carga × (1 + reps/30), na melhor série do dia. */
+const TR_WD = ['', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'];
+const TR_WD3 = ['', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
+const TR_LS = 'treino.sess.';
+const trWd = d => ((toD(d).getUTCDay() + 6) % 7) + 1;
+const trCat = id => S.tr.cat.find(x => x.id === id) || null;
+function trPlanFor(d) {
+  let best = null;
+  for (const p of S.tr.planos) if (p.start && p.start <= d && (!best || p.start > best.start)) best = p;
+  return best || S.tr.planos.slice().sort((a, b) => (a.start || '').localeCompare(b.start || ''))[0] || null;
+}
+function trBodyW(d) { const w = weightAt(d); return w ? w.w : null; }
+function trLoad(ex, x, d) {
+  if (!x || x.reps == null) return null;
+  if (ex && ex.bw) { const bw = trBodyW(d); return (bw == null ? 70 : bw) + (x.kg || 0); }
+  return x.kg == null ? null : x.kg;
+}
+const trE1 = (L, r) => (L == null || !r || r < 1 ? null : (r === 1 ? L : L * (1 + r / 30)));
+const trSets = (s, ex) => ((s && s.sets && s.sets[ex]) || []);
+function trBest(ex, sets, d) {
+  let best = null;
+  for (const x of sets) {
+    if (!x || !x.reps) continue;
+    const v = trE1(trLoad(ex, x, d), x.reps);
+    if (v != null && (!best || v > best.v)) best = { v, x };
+  }
+  return best;
+}
+function trLast(exId, before) {
+  const ds = Object.keys(S.tr.sess).filter(k => k < before).sort();
+  for (let i = ds.length - 1; i >= 0; i--) { const xs = trSets(S.tr.sess[ds[i]], exId).filter(Boolean); if (xs.length) return { d: ds[i], sets: xs }; }
+  return null;
+}
+function trHist(exId) {
+  const ex = trCat(exId), out = [];
+  for (const d of Object.keys(S.tr.sess).sort()) {
+    const xs = trSets(S.tr.sess[d], exId).filter(x => x && x.reps);
+    if (!xs.length) continue;
+    const best = trBest(ex, xs, d);
+    let maxKg = null, vol = 0;
+    for (const x of xs) { const L = trLoad(ex, x, d); if (L != null) { vol += L * x.reps; if (maxKg == null || L > maxKg) maxKg = L; } }
+    out.push({ d, best, maxKg, vol, n: xs.length, sets: xs });
+  }
+  return out;
+}
+const trKg = v => (v == null ? '' : fmtIn(v));
+const trSetTxt = (x, ex) => (x ? (ex && ex.bw ? 'PC' + (x.kg ? '+' + fmtIn(x.kg) : '') : (x.kg == null ? '—' : fmtIn(x.kg))) + '×' + (x.reps == null ? '—' : x.reps) : '');
+const trPct = (a, b) => (a == null || b == null || !b ? null : (a - b) / b * 100);
+function trPctTxt(p) {
+  if (p == null) return '';
+  const t = NF1.format(Math.abs(p));
+  return `<span class="${p > 0.05 ? 'tr-up' : p < -0.05 ? 'tr-down' : ''}">${t === '0' ? '±0' : (p > 0 ? '+' : '−') + t}%</span>`;
+}
+function trUnitTxt(ex) { return ex.bw ? 'peso corporal + kg extra' : (ex.unit || 'kg'); }
+
+/* sessões: cada série vai para o OneDrive e, até lá, fica guardada no aparelho */
+function trSess(d) {
+  let s = S.tr.sess[d];
+  if (!s) { s = { date: d, plano: null, wd: null, sets: {} }; S.tr.sess[d] = s; }
+  return s;
+}
+function trSave(d) {
+  const s = S.tr.sess[d]; if (!s) return;
+  for (const k of Object.keys(s.sets)) { const a = s.sets[k]; while (a.length && !a[a.length - 1]) a.pop(); if (!a.length) delete s.sets[k]; }
+  s.updated = new Date().toISOString();
+  if (!Object.keys(s.sets).length) { delete S.tr.sess[d]; lsSet(TR_LS + d, JSON.stringify({ deleted: true, updated: s.updated })); queueDelete('treino/sessoes/' + d); return; }
+  lsSet(TR_LS + d, JSON.stringify(s));
+  queueSave('treino/sessoes/' + d, s, 300);
+}
+/* Na primeira leitura das sessões: o que ficou só no aparelho (sem internet, página fechada antes de salvar) volta para a fila. */
+function trReconcile() {
+  let keys = [];
+  try { keys = Object.keys(localStorage).filter(k => k.indexOf(TR_LS) === 0); } catch (e) { return; }
+  const limit = addDays(todayStr(), -21);
+  for (const k of keys) {
+    const d = k.slice(TR_LS.length);
+    let loc = null; try { loc = JSON.parse(lsGet(k) || 'null'); } catch (e) { loc = null; }
+    if (!loc || !loc.updated) continue;
+    const rem = S.tr.sess[d];
+    if (loc.deleted) { if (rem && (rem.updated || '') < loc.updated) { delete S.tr.sess[d]; queueDelete('treino/sessoes/' + d); } else if (d < limit) lsDel(k); continue; }
+    if (!rem || (rem.updated || '') < loc.updated) { S.tr.sess[d] = loc; queueSave('treino/sessoes/' + d, loc, 0); }
+    else if (d < limit) lsDel(k);
+  }
+}
+function lsDel(k) { try { localStorage.removeItem(k); } catch (e) { /* sem armazenamento local */ } }
+
+/* ---------- treino: telas ---------- */
+function vTreino() {
+  const U = S.trUi;
+  const sub = `<div class="chips tr-sub" role="group" aria-label="Treino">${[['hoje', 'Registrar'], ['evolucao', 'Evolução'], ['plano', 'Plano']].map(([k, l]) => `<button class="chip" data-act="tr-sub" data-k="${k}" aria-pressed="${U.sub === k}">${l}</button>`).join('')}</div>`;
+  if (!S.tr.planos.length) return sub + `<div class="empty"><h2>Nenhum plano de treino ainda</h2><p>Importe o arquivo do plano (.json) para começar.</p></div>` + trImportPanel();
+  if (U.sub === 'evolucao') return sub + (U.ex ? trDetail(U.ex) : trEvo());
+  if (U.sub === 'plano') return sub + trPlanView();
+  return sub + trToday();
+}
+function trToday() {
+  const U = S.trUi, d = U.date, t = todayStr();
+  const s = S.tr.sess[d] || null;
+  const plan = trPlanFor(d);
+  const wd = U.wd || (s && s.wd) || trWd(d);
+  const items = (plan && plan.days && plan.days[wd]) || [];
+  let h = `<div class="dnav"><h2>${esc(fmtLong(d))}</h2>
+    <button class="btn small" data-act="tr-prev" aria-label="Dia anterior">‹</button>
+    <input type="date" id="tr-date" data-act="tr-date" value="${d}" max="${t}" aria-label="Escolher data">
+    <button class="btn small" data-act="tr-next" aria-label="Dia seguinte"${d >= t ? ' disabled' : ''}>›</button>
+    ${d !== t ? '<button class="btn small" data-act="tr-today">Hoje</button>' : ''}</div>
+  <div class="tr-days" role="group" aria-label="Treino do dia">${[1, 2, 3, 4, 5].map(k => `<button class="wd${k === wd ? ' sel' : ''}" data-act="tr-wd" data-k="${k}" aria-pressed="${k === wd}"><span class="wd-n">${TR_WD3[k]}</span><b>${((plan && plan.days[k]) || []).length}</b></button>`).join('')}</div>`;
+  if (!items.length) return h + `<div class="empty"><p>O plano não tem treino para ${esc(TR_WD[wd].toLowerCase())}. Escolha acima qual treino você fez.</p></div>`;
+  let done = 0, total = 0;
+  const cards = items.map((it, i) => {
+    const ex = trCat(it.ex) || { id: it.ex, name: it.ex, unit: 'kg', track: true };
+    const saved = trSets(s, it.ex);
+    const extra = (U.extra[d + '|' + it.ex] || 0);
+    const n = Math.max((it.sets || 0) + extra, saved.length, 1);
+    const last = trLast(it.ex, d);
+    const dr = U.draft[d + '|' + it.ex] || {};
+    total += it.sets || 0; done += saved.filter(Boolean).length;
+    const rows = [];
+    for (let k = 0; k < n; k++) {
+      const sv = saved[k] || null;
+      const lx = last ? (last.sets[k] || last.sets[last.sets.length - 1]) : null;
+      const pre = sv || dr[k] || (lx ? { kg: lx.kg, reps: lx.reps } : { kg: ex.bw ? (it.load != null ? it.load : (ex.extra || 0)) : it.load, reps: it.reps });
+      const key = esc(it.ex) + '-' + k;
+      rows.push(`<div class="tr-set${sv ? ' done' : ''}">
+        <span class="n">${k + 1}</span>
+        <input type="text" id="tk-${key}" data-act="tr-kg" data-x="${esc(it.ex)}" data-k="${k}" value="${trKg(pre.kg)}" inputmode="decimal" aria-label="Série ${k + 1}: carga em kg${ex.bw ? ' extra' : ''}">
+        <span class="u">${ex.bw ? '+kg' : 'kg'}</span><span class="u">×</span>
+        <input type="text" id="tp-${key}" data-act="tr-reps" data-x="${esc(it.ex)}" data-k="${k}" value="${pre.reps == null ? '' : pre.reps}" inputmode="numeric" aria-label="Série ${k + 1}: repetições">
+        <span class="u r">reps</span>
+        <input type="text" class="rir" id="ti-${key}" data-act="tr-rir" data-x="${esc(it.ex)}" data-k="${k}" value="${pre.rir == null ? '' : pre.rir}" inputmode="numeric" placeholder="RIR" aria-label="Série ${k + 1}: repetições que sobravam (opcional)">
+        <button class="btn tr-ok" data-act="${sv ? 'tr-undo' : 'tr-done'}" data-x="${esc(it.ex)}" data-k="${k}" aria-label="${sv ? 'Desfazer série ' + (k + 1) : 'Registrar série ' + (k + 1)}" aria-pressed="${!!sv}">✓</button>
+      </div>`);
+    }
+    const target = `${it.sets || '?'} × ${it.reps || '?'}${ex.bw ? (it.load ? ' · +' + fmtIn(it.load) + ' kg' : ' · peso corporal') : (it.load != null ? ' · ' + fmtIn(it.load) + ' kg' : '')}`;
+    let prog = '';
+    if (ex.track !== false) {
+      const bt = trBest(ex, saved, d), bl = last ? trBest(ex, last.sets, last.d) : null;
+      if (bt) prog = `Melhor série hoje: <b>${NF1.format(bt.v)}</b> (1RM estimado) ${bl ? trPctTxt(trPct(bt.v, bl.v)) + ' vs. última vez' : ''}`;
+      else if (bl) prog = `Última vez: ${NF1.format(bl.v)} (1RM estimado)`;
+    }
+    const complete = saved.filter(Boolean).length >= (it.sets || 1);
+    return `<section class="tr-ex${complete ? ' complete' : ''}">
+      <div class="tr-ex-h"><h3><span class="tr-ord">${i + 1}</span>${esc(ex.name)}</h3><span class="tr-unit">${esc(trUnitTxt(ex))}</span></div>
+      <p class="tr-meta"><span>Alvo do personal: <b>${esc(target)}</b></span>${last ? `<span>Última vez (${fmtDM(last.d)}): <b>${last.sets.map(x => trSetTxt(x, ex)).join(' · ')}</b></span>` : '<span>Primeira vez registrada</span>'}</p>
+      <div class="tr-sets">${rows.join('')}</div>
+      <div class="tr-foot"><button class="btn small" data-act="tr-add" data-x="${esc(it.ex)}">+ série</button><span>${prog}</span></div>
+    </section>`;
+  });
+  h += `<div class="tr-sum"><span><b>${done}</b> de ${total} séries</span><span>Treino de ${esc(TR_WD[wd].toLowerCase())}${plan ? ' · ' + esc(plan.name) : ''}</span></div>`;
+  h += cards.join('');
+  h += `<p class="hint">Os valores já preenchidos são os da última vez que você fez o exercício (ou o alvo do personal, na primeira vez). Ajuste e toque em ✓ ao terminar cada série: ela fica salva no aparelho na hora e vai para o OneDrive assim que houver internet. O RIR (repetições que ainda sobravam) é opcional.</p>`;
+  return h;
+}
+function trOrder() {
+  const seen = [], p = trPlanFor(todayStr());
+  if (p) for (const k of [1, 2, 3, 4, 5, 6, 7]) for (const it of (p.days[k] || [])) if (!seen.includes(it.ex)) seen.push(it.ex);
+  for (const e of S.tr.cat) if (!seen.includes(e.id)) seen.push(e.id);
+  return seen;
+}
+function trSpark(hist, W, H, pad) {
+  const v = hist.map(x => x.best && x.best.v).filter(x => x != null);
+  if (v.length < 2) return '';
+  let lo = Math.min(...v), hi = Math.max(...v);
+  if (hi - lo < 1e-6) { lo -= 1; hi += 1; }
+  const x = i => pad + i * (W - 2 * pad) / (hist.length - 1), y = val => pad + (H - 2 * pad) * (1 - (val - lo) / (hi - lo));
+  let path = '';
+  hist.forEach((p, i) => { if (p.best) path += (path ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(p.best.v).toFixed(1); });
+  const li = hist.length - 1;
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${path}" style="fill:none;stroke:var(--ink);stroke-width:1.6;vector-effect:non-scaling-stroke"/><circle cx="${x(li)}" cy="${y(hist[li].best.v)}" r="2.6" style="fill:var(--ink)"/></svg>`;
+}
+function trEvo() {
+  const rows = [];
+  for (const id of trOrder()) {
+    const ex = trCat(id); if (!ex || ex.track === false) continue;
+    const hist = trHist(id);
+    if (!hist.length) { rows.push(`<button class="tr-row" data-act="tr-ex" data-x="${esc(id)}"><span class="nm">${esc(ex.name)}<small>sem registros ainda</small></span><span></span><span class="vl">—</span></button>`); continue; }
+    const last = hist[hist.length - 1], prev = hist.length > 1 ? hist[hist.length - 2] : null;
+    const old = hist.filter(x => x.d <= addDays(last.d, -28)).slice(-1)[0] || null;
+    rows.push(`<button class="tr-row" data-act="tr-ex" data-x="${esc(id)}">
+      <span class="nm">${esc(ex.name)}<small>${hist.length} ${hist.length === 1 ? 'sessão' : 'sessões'} · melhor série ${trSetTxt(last.best.x, ex)}</small></span>
+      <span>${trSpark(hist, 130, 34, 3)}</span>
+      <span class="vl">${NF1.format(last.best.v)}<small>${prev ? trPctTxt(trPct(last.best.v, prev.best.v)) + ' vs. anterior' : 'primeira sessão'}${old ? '<br>' + trPctTxt(trPct(last.best.v, old.best.v)) + ' em 4 sem.' : ''}</small></span>
+    </button>`);
+  }
+  return `<div class="ev-h"><h2>Evolução por exercício</h2></div>
+    <div class="tr-list">${rows.join('') || '<p class="chart-empty">Nenhum exercício com acompanhamento de progresso.</p>'}</div>
+    <p class="hint">Número = 1RM estimado pela fórmula de Epley, carga × (1 + repetições/30), na melhor série de cada dia. Serve para comparar o exercício com ele mesmo ao longo do tempo, não com outras máquinas. Na barra fixa e na panturrilha, a carga é o seu peso mais recente do Diário mais a carga extra.</p>`;
+}
+function trDetail(id) {
+  const ex = trCat(id); if (!ex) { S.trUi.ex = null; return trEvo(); }
+  const hist = trHist(id);
+  let chart = '<p class="chart-empty">Registre pelo menos duas sessões para ver a curva.</p>';
+  const pts = hist.filter(x => x.best);
+  if (pts.length >= 2) {
+    const W = 640, H = 220, ml = 44, mr = 16, mt = 14, mb = 26, pw = W - ml - mr, ph = H - mt - mb;
+    const t0 = toD(pts[0].d).getTime(), t1 = toD(pts[pts.length - 1].d).getTime() || t0 + 1;
+    const vals = pts.map(p => p.best.v);
+    let lo = Math.min(...vals), hi = Math.max(...vals);
+    if (hi - lo < 2) { const m = (hi + lo) / 2; lo = m - 1; hi = m + 1; }
+    const step = niceStep(hi - lo, 4); lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+    const x = d => ml + (t1 === t0 ? pw / 2 : (toD(d).getTime() - t0) / (t1 - t0) * pw), y = v => mt + ph - (v - lo) / (hi - lo) * ph;
+    let g = '';
+    for (let v = lo; v <= hi + 1e-9; v += step) g += `<line x1="${ml}" x2="${W - mr}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--grid)"/><text x="${ml - 6}" y="${y(v) + 4}" text-anchor="end" style="fill:var(--muted);font-size:11px">${NF0.format(v)}</text>`;
+    const ticks = [pts[0], pts[Math.floor(pts.length / 2)], pts[pts.length - 1]].filter((p, i, a) => a.indexOf(p) === i);
+    for (const p of ticks) g += `<text x="${x(p.d)}" y="${H - 6}" text-anchor="middle" style="fill:var(--muted);font-size:11px">${fmtDM(p.d)}</text>`;
+    g += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + x(p.d).toFixed(1) + ' ' + y(p.best.v).toFixed(1)).join('')}" style="fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round"/>`;
+    for (const p of pts) g += `<circle cx="${x(p.d)}" cy="${y(p.best.v)}" r="3.4" style="fill:var(--ink)"><title>${fmtDate(p.d)}: ${NF1.format(p.best.v)} (${trSetTxt(p.best.x, ex)})</title></circle>`;
+    const L = pts[pts.length - 1];
+    g += `<text x="${x(L.d) - 6}" y="${y(L.best.v) - 9}" text-anchor="end" style="fill:var(--ink);font-size:12px;font-weight:700">${NF1.format(L.best.v)}</text>`;
+    chart = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="1RM estimado por sessão">${g}</svg>`;
+  }
+  const rows = hist.slice().reverse().map(p => `<tr><td>${fmtDate(p.d)}</td><td>${trSetTxt(p.best && p.best.x, ex)}</td><td>${p.best ? NF1.format(p.best.v) : '—'}</td><td>${p.maxKg == null ? '—' : fmtIn(p.maxKg)}</td><td>${NF0.format(p.vol)}</td><td>${p.n}</td></tr>`).join('');
+  return `<div class="dnav"><button class="btn small" data-act="tr-ex-back">‹ Todos</button><h2>${esc(ex.name)}</h2><span class="tr-unit">${esc(trUnitTxt(ex))}</span></div>
+    <div class="tr-chart">${chart}</div>
+    ${hist.length ? `<div class="tblw"><table class="tbl" style="min-width:520px"><thead><tr><th>Data</th><th>Melhor série</th><th>1RM est.</th><th>Carga máx.</th><th>Carga total</th><th>Séries</th></tr></thead><tbody>${rows}</tbody></table></div>` : ''}
+    <p class="hint">Carga total = soma de carga × repetições do dia. Ela cai quando você sobe a carga e faz menos repetições, por isso o indicador principal é o 1RM estimado.${ex.bw ? ' Neste exercício a carga inclui o seu peso mais recente registrado no Diário' + (trBodyW(todayStr()) == null ? ' (sem pesagem registrada: usando 70 kg)' : '') + '.' : ''}</p>`;
+}
+function trPlanView() {
+  const p = trPlanFor(todayStr());
+  const days = [1, 2, 3, 4, 5, 6, 7].filter(k => (p.days[k] || []).length);
+  return `<div class="ev-h"><h2>${esc(p.name)}</h2><span class="small-note">desde ${fmtDate(p.start)}</span></div>
+  <div class="tr-plan">${days.map(k => `<div><h3>${TR_WD[k]}</h3>
+    <div class="tr-prow head"><span>Exercício</span><span class="unit">Unidade</span><span class="num">Séries</span><span class="num">Reps</span><span class="num">Carga</span></div>
+    ${p.days[k].map((it, i) => { const ex = trCat(it.ex) || { name: it.ex, unit: '' }; const ds = `data-p="${esc(p.id)}" data-w="${k}" data-i="${i}"`; return `<div class="tr-prow">
+      <input type="text" id="pn-${k}-${i}" data-act="tr-pl-name" data-x="${esc(it.ex)}" value="${esc(ex.name)}" aria-label="Nome do exercício">
+      <span class="unit small-note">${esc(trUnitTxt(ex))}</span>
+      <input type="text" class="num" id="ps-${k}-${i}" data-act="tr-pl" data-f="sets" ${ds} value="${it.sets == null ? '' : it.sets}" inputmode="numeric" aria-label="Séries">
+      <input type="text" class="num" id="pr-${k}-${i}" data-act="tr-pl" data-f="reps" ${ds} value="${it.reps == null ? '' : it.reps}" inputmode="numeric" aria-label="Repetições">
+      <input type="text" class="num" id="pl-${k}-${i}" data-act="tr-pl" data-f="load" ${ds} value="${trKg(it.load)}" inputmode="decimal" aria-label="Carga">
+    </div>`; }).join('')}</div>`).join('')}</div>
+  <p class="hint">Mudar o nome de um exercício muda em todos os dias em que ele aparece, e o histórico continua o mesmo. Quando o personal trocar o treino, importe o plano novo: o histórico de cada exercício que se repetir continua.</p>
+  <div class="row" style="margin-top:14px"><button class="btn" data-act="tr-backup">${S.flash === 'tr-backup' ? 'Backup baixado' : 'Baixar backup do treino (JSON)'}</button>${S.trUi.imp ? '' : '<button class="btn" data-act="tr-imp-open">Importar plano novo</button>'}</div>
+  ${S.trUi.imp ? trImportPanel() : ''}`;
+}
+function trImportPanel() {
+  const im = S.trUi.imp || { data: null, err: '' };
+  const d = im.data;
+  return `<div class="panel" style="max-width:640px;margin-top:14px"><h3>Importar plano de treino</h3>
+    <label class="f" for="tr-imp-file">Arquivo .json<input type="file" id="tr-imp-file" data-act="tr-imp-file" accept=".json,application/json"></label>
+    ${im.err ? `<p class="hint" style="color:var(--crit)">${esc(im.err)}</p>` : ''}
+    ${d ? `<p class="hint">“${esc(d.plano.name)}”, a partir de ${fmtDate(d.plano.start)}: ${Object.keys(d.plano.days).map(k => TR_WD3[k] + ' ' + d.plano.days[k].length).join(' · ')} exercícios, ${d.catalogo.length} no catálogo. Exercícios que já existem mantêm o histórico.</p>
+      <div class="row"><button class="btn primary" data-act="tr-imp-go">Importar</button>${S.tr.planos.length ? '<button class="btn" data-act="tr-imp-cancel">Cancelar</button>' : ''}</div>` : ''}
+  </div>`;
+}
+function trParse(txt) {
+  let j; try { j = JSON.parse(txt); } catch (e) { return { err: 'O arquivo não é um JSON válido.' }; }
+  if (!j || j.formato !== 'treino-plano-v1' || !Array.isArray(j.catalogo) || !j.plano || !j.plano.days) return { err: 'Este arquivo não é um plano de treino deste app.' };
+  const ok = /^[a-z0-9-]{1,80}$/;
+  for (const e of j.catalogo) if (!e || !ok.test(e.id) || !e.name) return { err: 'Exercício inválido no catálogo.' };
+  if (!ok.test(j.plano.id || '') || !/^\d{4}-\d{2}-\d{2}$/.test(j.plano.start || '')) return { err: 'Plano sem identificador ou data de início.' };
+  return { data: j };
+}
+
+/* ---------- treino: ações ---------- */
+function trInputs(ex, k) {
+  const g = id => { const el = document.getElementById(id + '-' + ex + '-' + k); return el ? el.value : ''; };
+  const kg = num(g('tk')), reps = num(g('tp')), rir = num(g('ti'));
+  return { kg: kg == null ? null : Math.round(kg * 100) / 100, reps: reps == null ? null : Math.round(reps), rir: rir == null ? null : Math.round(rir) };
+}
+function trClick(a, ds) {
+  const U = S.trUi;
+  switch (a) {
+    case 'tr-sub': U.sub = ds.k; U.ex = null; U.imp = null; break;
+    case 'tr-prev': U.date = addDays(U.date, -1); U.wd = null; break;
+    case 'tr-next': if (U.date < todayStr()) U.date = addDays(U.date, 1); U.wd = null; break;
+    case 'tr-today': U.date = todayStr(); U.wd = null; break;
+    case 'tr-wd': { U.wd = +ds.k; const s = S.tr.sess[U.date]; if (s && s.wd !== U.wd) { s.wd = U.wd; if (Object.keys(s.sets).length) trSave(U.date); } break; }
+    case 'tr-done': {
+      const x = trInputs(ds.x, +ds.k);
+      if (x.reps == null || x.reps < 1) { const el = document.getElementById('tp-' + ds.x + '-' + ds.k); if (el) el.focus(); return false; }
+      const s = trSess(U.date), p = trPlanFor(U.date);
+      s.plano = p ? p.id : null; s.wd = U.wd || s.wd || trWd(U.date);
+      const arr = s.sets[ds.x] || (s.sets[ds.x] = []);
+      while (arr.length < +ds.k) arr.push(null);
+      arr[+ds.k] = x;
+      const dr = U.draft[U.date + '|' + ds.x]; if (dr) delete dr[+ds.k];
+      trSave(U.date); break;
+    }
+    case 'tr-undo': {
+      const s = S.tr.sess[U.date]; const arr = s && s.sets[ds.x]; if (!arr) break;
+      const old = arr[+ds.k];
+      (U.draft[U.date + '|' + ds.x] || (U.draft[U.date + '|' + ds.x] = {}))[+ds.k] = old;
+      arr[+ds.k] = null; trSave(U.date); break;
+    }
+    case 'tr-add': U.extra[U.date + '|' + ds.x] = (U.extra[U.date + '|' + ds.x] || 0) + 1; break;
+    case 'tr-ex': U.ex = ds.x; window.scrollTo(0, 0); break;
+    case 'tr-ex-back': U.ex = null; break;
+    case 'tr-imp-open': U.imp = { data: null, err: '' }; break;
+    case 'tr-imp-cancel': U.imp = null; break;
+    case 'tr-imp-go': {
+      const d = U.imp && U.imp.data; if (!d) break;
+      for (const e of d.catalogo) {
+        const i = S.tr.cat.findIndex(x => x.id === e.id);
+        const ne = { id: e.id, name: e.name, unit: e.unit || 'kg', bw: !!e.bw, extra: e.extra || 0, track: e.track !== false };
+        if (i >= 0) S.tr.cat[i] = Object.assign({}, S.tr.cat[i], ne); else S.tr.cat.push(ne);
+      }
+      queueSave('treino/catalogo', { list: S.tr.cat }, 0);
+      const pl = clone(d.plano);
+      const j = S.tr.planos.findIndex(x => x.id === pl.id);
+      if (j >= 0) S.tr.planos[j] = pl; else S.tr.planos.push(pl);
+      queueSave('treino/planos/' + pl.id, pl, 0);
+      U.imp = null; U.sub = 'hoje'; break;
+    }
+    case 'tr-backup': {
+      const txt = JSON.stringify({ exportado: new Date().toISOString(), catalogo: S.tr.cat, planos: S.tr.planos, sessoes: S.tr.sess }, null, 1);
+      const el = document.createElement('a');
+      el.href = URL.createObjectURL(new Blob([txt], { type: 'application/json' }));
+      el.download = 'treino-backup-' + todayStr() + '.json';
+      document.body.appendChild(el); el.click();
+      setTimeout(() => { URL.revokeObjectURL(el.href); el.remove(); }, 1000);
+      S.flash = 'tr-backup'; setTimeout(() => { S.flash = null; if (S.view === 'treino') render(); }, 1800);
+      break;
+    }
+    default: return false;
+  }
+  return true;
+}
+function trChange(a, ds, v, el) {
+  const U = S.trUi;
+  if (a === 'tr-imp-file') {
+    const f = el.files && el.files[0]; if (!f) return;
+    f.text().then(txt => { U.imp = Object.assign({ data: null, err: '' }, trParse(txt)); render(); });
+    return;
+  }
+  if (a === 'tr-date') { if (v) { U.date = v > todayStr() ? todayStr() : v; U.wd = null; } scheduleRender(0); return; }
+  if (a === 'tr-kg' || a === 'tr-reps' || a === 'tr-rir') {
+    const k = +ds.k, f = a === 'tr-kg' ? 'kg' : a === 'tr-reps' ? 'reps' : 'rir';
+    let n = num(v); if (n != null) n = f === 'kg' ? Math.round(n * 100) / 100 : Math.round(n);
+    const s = S.tr.sess[U.date], sv = s && s.sets[ds.x] && s.sets[ds.x][k];
+    if (sv) { if (f === 'reps' && (n == null || n < 1)) { scheduleRender(0); return; } sv[f] = n; trSave(U.date); scheduleRender(250); return; }
+    const key = U.date + '|' + ds.x, dr = U.draft[key] || (U.draft[key] = {});
+    dr[k] = Object.assign(dr[k] || trInputs(ds.x, k), { [f]: n });
+    setSync(); return;
+  }
+  if (a === 'tr-pl') {
+    const p = S.tr.planos.find(x => x.id === ds.p), it = p && p.days[ds.w] && p.days[ds.w][+ds.i];
+    if (!it) return;
+    let n = num(v); if (n != null && ds.f !== 'load') n = Math.max(1, Math.round(n));
+    it[ds.f] = n; queueSave('treino/planos/' + p.id, p); scheduleRender(250); return;
+  }
+  if (a === 'tr-pl-name') {
+    const ex = trCat(ds.x); if (!ex || !v.trim()) { scheduleRender(0); return; }
+    ex.name = v.trim(); queueSave('treino/catalogo', { list: S.tr.cat }); scheduleRender(250); return;
+  }
+}
 function onClick(e) {
   const el = e.target.closest('[data-act]');
   if (!el || el.tagName === 'SELECT' || el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') return;
@@ -1609,6 +2044,7 @@ function onClick(e) {
     if (S.confirm !== ds.confirm) { S.confirm = ds.confirm; render(); return; }
     S.confirm = null;
   } else if (S.confirm) S.confirm = null;
+  if (a.slice(0, 3) === 'tr-') { if (trClick(a, ds) !== false) render(); return; }
   const c = cyc();
   switch (a) {
     case 'sim-opt': { const k = +ds.k, s = c.slots.find(x => x.id === ds.s); if (s && k !== (s.def || 0)) S.sim.opt[ds.s] = k; else delete S.sim.opt[ds.s]; break; }
@@ -1743,6 +2179,7 @@ function onChange(e) {
   if (el.dataset.act === 'imp-text' && S.imp) { S.imp = Object.assign({ data: null, err: '' }, parseBackup(el.value)); render(); return; }
   if (el.id === 'cycleSel') return;
   const a = el.dataset.act, ds = el.dataset, v = el.type === 'checkbox' ? el.checked : el.value;
+  if (a.slice(0, 3) === 'tr-') { trChange(a, ds, v, el); return; }
   const c = cyc();
   let delay = 250;
   switch (a) {
