@@ -348,16 +348,50 @@ table.cmpt { width: 100%; border-collapse: collapse; font-size: 13px; }
 .tr-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
 .tr-plan { display: grid; gap: 18px; max-width: 900px; }
 .tr-plan h3 { font-family: var(--font-display); font-stretch: 80%; font-weight: 800; font-size: 20px; margin: 0 0 4px; }
-.tr-prow { display: grid; grid-template-columns: minmax(0, 1fr) 120px 56px 56px 70px; gap: 6px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.tr-prow { display: grid; grid-template-columns: minmax(0, 1fr) 120px 56px 56px 70px 108px; gap: 6px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--line); }
 .tr-prow.head { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--ink); }
 .tr-prow input[type="text"] { width: 100%; }
 .tr-prow .num { text-align: right; }
+
+.tr-ex.off { border-style: dashed; }
+.tr-add-ex { margin: 4px 0 14px; }
+.tr-chk { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--ink-2); }
+.tr-chk input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
+.tr-pick { max-width: 640px; margin-top: 8px; }
+.tr-pick input[type="text"] { width: 100%; }
+.tr-pick-list { display: grid; max-height: 320px; overflow-y: auto; border-top: 1px solid var(--ink); }
+.tr-pick-it { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; padding: 10px 4px; border: 0; border-bottom: 1px solid var(--line); background: transparent; text-align: left; cursor: pointer; font-size: 15px; width: 100%; }
+.tr-pick-it:hover { background: var(--soft); }
+.tr-pick-it small { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.tr-psel, .tr-plan-h label.f { display: grid; gap: 3px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; max-width: 460px; margin-bottom: 12px; }
+.tr-psel select, .tr-plan-h input { text-transform: none; letter-spacing: 0; color: var(--ink); font-weight: 400; }
+.tr-plan-h { display: grid; grid-template-columns: minmax(0, 1fr) 170px auto; gap: 10px; align-items: end; max-width: 760px; }
+.tr-plan-h label.f { margin: 0; max-width: none; }
+.tr-plan-h .small-note { padding-bottom: 10px; }
+.tr-mv { display: flex; gap: 3px; justify-content: flex-end; }
+.tr-mv .btn { min-width: 32px; padding-left: 0; padding-right: 0; }
+.tr-pl-add { margin-top: 6px; }
+.tr-lib-top { margin-bottom: 10px; max-width: 760px; }
+.tr-lib-top input { flex: 1 1 200px; }
+.tr-lib { display: grid; border-top: 3px solid var(--ink); background: var(--surface); max-width: 900px; }
+.tr-lrow { display: grid; grid-template-columns: minmax(0, 1fr) 170px 100px minmax(0, 220px) 36px; gap: 8px; align-items: center; padding: 7px 10px; border-bottom: 1px solid var(--line); }
+.tr-lrow input[type="text"] { width: 100%; }
 @media (max-width: 560px) {
   .tr-set { grid-template-columns: 18px minmax(0, 1fr) auto 10px minmax(0, 52px) minmax(0, 46px) auto; }
   .tr-set .u.r { display: none; }
   .tr-row { grid-template-columns: minmax(0, 1fr) 90px 76px; }
-  .tr-prow { grid-template-columns: minmax(0, 1fr) 46px 46px 58px; }
+  .tr-prow { grid-template-columns: minmax(0, 1fr) 42px 42px 52px; }
   .tr-prow .unit { display: none; }
+  .tr-prow .tr-mv { grid-column: 1 / -1; justify-content: flex-start; }
+  .tr-prow.head span:last-child { display: none; }
+  .tr-plan-h { grid-template-columns: minmax(0, 1fr) 150px; }
+  .tr-plan-h .small-note { grid-column: 1 / -1; padding: 0; }
+  .tr-lrow { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; }
+  .tr-lrow > input[type="text"] { grid-column: 1; grid-row: 1; }
+  .tr-lrow > :last-child { grid-column: 2; grid-row: 1; }
+  .tr-lrow > select { grid-column: 1; grid-row: 2; }
+  .tr-lrow > .tr-chk { grid-column: 2; grid-row: 2; }
+  .tr-lrow > .small-note { grid-column: 1 / -1; grid-row: 3; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
@@ -675,7 +709,7 @@ const S = {
   foods: [], F: {}, cycles: [], days: {},
   loaded: { foods: false, cycles: false, days: false, tcat: false, tpl: false, tsess: false },
   tr: { cat: [], planos: [], sess: {} },
-  trUi: { sub: 'hoje', date: todayStr(), wd: null, draft: {}, extra: {}, ex: null, imp: null },
+  trUi: { sub: 'hoje', date: todayStr(), wd: null, draft: {}, extra: {}, ex: null, imp: null, pick: null, np: null, plan: null, delPlan: null, libQ: '' },
   mode: 'loading', ready: false, saveError: null,
   view: VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : (VIEWS.includes(lsGet('pa.view')) ? lsGet('pa.view') : 'plano'),
   cycleId: null, editing: false, sim: { opt: {}, sub: {} }, openSubs: new Set(),
@@ -1690,7 +1724,7 @@ function saveDay() {
 /* Dados no OneDrive (dados/treino/):
    catalogo.json      → { list: [ {id, name, unit, bw, extra, track} ] }   bw: soma o peso do corpo (do Diário) à carga
    planos/<id>.json   → { id, name, start, days: { "1": [ {ex, sets, reps, load} ], …, "5": […] } }   1 = segunda
-   sessoes/<data>.json → { date, plano, wd, sets: { <exId>: [ {kg, reps, rir} | null ] }, updated }
+   sessoes/<data>.json → { date, plano, wd, sets: { <exId>: [ {kg, reps, rir} | null ] }, extras: [exId fora do plano], updated }
    Indicador de progresso: 1RM estimado pela fórmula de Epley, carga × (1 + reps/30), na melhor série do dia. */
 const TR_WD = ['', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'];
 const TR_WD3 = ['', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
@@ -1756,7 +1790,7 @@ function trSave(d) {
   const s = S.tr.sess[d]; if (!s) return;
   for (const k of Object.keys(s.sets)) { const a = s.sets[k]; while (a.length && !a[a.length - 1]) a.pop(); if (!a.length) delete s.sets[k]; }
   s.updated = new Date().toISOString();
-  if (!Object.keys(s.sets).length) { delete S.tr.sess[d]; lsSet(TR_LS + d, JSON.stringify({ deleted: true, updated: s.updated })); queueDelete('treino/sessoes/' + d); return; }
+  if (!Object.keys(s.sets).length && !(s.extras || []).length) { delete S.tr.sess[d]; lsSet(TR_LS + d, JSON.stringify({ deleted: true, updated: s.updated })); queueDelete('treino/sessoes/' + d); return; }
   lsSet(TR_LS + d, JSON.stringify(s));
   queueSave('treino/sessoes/' + d, s, 300);
 }
@@ -1777,71 +1811,119 @@ function trReconcile() {
 }
 function lsDel(k) { try { localStorage.removeItem(k); } catch (e) { /* sem armazenamento local */ } }
 
+/* ---------- treino: biblioteca (catálogo) ---------- */
+function trSlug(name) {
+  const b = normTxt(name).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'exercicio';
+  let id = b, i = 2;
+  while (trCat(id)) id = b + '-' + (i++);
+  return id;
+}
+function trNewEx(nw) {
+  const ex = { id: trSlug(nw.name), name: nw.name.trim(), unit: nw.bw ? 'kg extra' : 'kg', bw: !!nw.bw, extra: 0, track: nw.track !== false };
+  S.tr.cat.push(ex); queueSave('treino/catalogo', { list: S.tr.cat }, 0);
+  return ex;
+}
+function trUsage(id) {
+  let n = 0; const pl = [];
+  for (const d in S.tr.sess) if (trSets(S.tr.sess[d], id).some(Boolean)) n++;
+  for (const p of S.tr.planos) { const ds = Object.keys(p.days || {}).filter(k => (p.days[k] || []).some(it => it.ex === id)); if (ds.length) pl.push({ p, ds }); }
+  return { n, pl };
+}
+function trCatSorted() { return S.tr.cat.slice().sort((a, b) => a.name.localeCompare(b.name, 'pt')); }
+function trNextMonday() { const t = todayStr(); return addDays(t, (8 - trWd(t)) % 7); }
+/* Escolher um exercício da biblioteca (ou criar um novo) para o treino do dia ou para um dia do plano. */
+function trPicker(skip) {
+  const P = S.trUi.pick, q = normTxt(P.q.trim());
+  const list = trCatSorted().filter(e => !skip.has(e.id) && (!q || normTxt(e.name).includes(q)));
+  const nw = P.nw;
+  const title = P.to === 'plan' ? 'Adicionar exercício · ' + TR_WD[P.w] : P.to === 'lib' ? 'Exercício novo' : 'Exercício fora do plano';
+  let body;
+  if (nw) {
+    body = `<label class="f" for="tr-nw-name">Nome<input type="text" id="tr-nw-name" data-act="tr-nw-name" value="${esc(nw.name)}" autocomplete="off"></label>
+      <label class="tr-chk"><input type="checkbox" id="tr-nw-bw" data-act="tr-nw-bw"${nw.bw ? ' checked' : ''}> Peso corporal + carga extra (barra, paralela, flexão…)</label>
+      <label class="tr-chk"><input type="checkbox" id="tr-nw-track" data-act="tr-nw-track"${nw.track ? ' checked' : ''}> Acompanhar a evolução (1RM estimado)</label>
+      ${nw.err ? `<p class="hint" style="color:var(--crit)">${esc(nw.err)}</p>` : ''}
+      <div class="row"><button class="btn primary" data-act="tr-nw-go">${P.to === 'lib' ? 'Criar' : 'Criar e adicionar'}</button>${P.to === 'lib' ? '<button class="btn" data-act="tr-pick-close">Cancelar</button>' : '<button class="btn" data-act="tr-nw-back">Voltar à lista</button>'}</div>`;
+  } else {
+    body = `<input type="text" id="tr-pick-q" data-act="tr-pick-q" value="${esc(P.q)}" placeholder="Buscar na biblioteca" aria-label="Buscar exercício" autocomplete="off">
+      <div class="tr-pick-list">${list.slice(0, 30).map(e => { const u = trUsage(e.id); return `<button class="tr-pick-it" data-act="tr-pick" data-x="${esc(e.id)}"><span>${esc(e.name)}</span><small>${u.n ? u.n + (u.n === 1 ? ' sessão' : ' sessões') : 'sem registros'}${e.bw ? ' · PC' : ''}</small></button>`; }).join('') || `<p class="hint">${q ? 'Nenhum exercício da biblioteca com esse nome.' : 'Todos os exercícios da biblioteca já estão aqui.'}</p>`}</div>
+      <div class="row"><button class="btn" data-act="tr-nw-open">+ Criar exercício novo${P.q.trim() ? ' “' + esc(P.q.trim()) + '”' : ''}</button><button class="btn" data-act="tr-pick-close">Fechar</button></div>`;
+  }
+  return `<div class="panel tr-pick"><h3>${esc(title)}</h3>${body}</div>`;
+}
+
 /* ---------- treino: telas ---------- */
 function vTreino() {
   const U = S.trUi;
-  const sub = `<div class="chips tr-sub" role="group" aria-label="Treino">${[['hoje', 'Registrar'], ['evolucao', 'Evolução'], ['plano', 'Plano']].map(([k, l]) => `<button class="chip" data-act="tr-sub" data-k="${k}" aria-pressed="${U.sub === k}">${l}</button>`).join('')}</div>`;
-  if (!S.tr.planos.length) return sub + `<div class="empty"><h2>Nenhum plano de treino ainda</h2><p>Importe o arquivo do plano (.json) para começar.</p></div>` + trImportPanel();
+  const sub = `<div class="chips tr-sub" role="group" aria-label="Treino">${[['hoje', 'Registrar'], ['evolucao', 'Evolução'], ['plano', 'Plano'], ['biblioteca', 'Biblioteca']].map(([k, l]) => `<button class="chip" data-act="tr-sub" data-k="${k}" aria-pressed="${U.sub === k}">${l}</button>`).join('')}</div>`;
+  if (U.sub === 'biblioteca') return sub + trLib();
+  if (!S.tr.planos.length) return sub + `<div class="empty"><h2>Nenhum plano de treino ainda</h2><p>Importe o arquivo do plano (.json) ou monte o plano aqui no app.</p></div>` + trImportPanel() + trNewPlanPanel(true);
   if (U.sub === 'evolucao') return sub + (U.ex ? trDetail(U.ex) : trEvo());
   if (U.sub === 'plano') return sub + trPlanView();
   return sub + trToday();
+}
+function trCard(it, i, d, s, U) {
+  const ex = trCat(it.ex) || { id: it.ex, name: it.ex, unit: 'kg', track: true };
+  const saved = trSets(s, it.ex);
+  const last = trLast(it.ex, d);
+  const base = it.off ? (last ? last.sets.length : 3) : (it.sets || 0);
+  const n = Math.max(base + (U.extra[d + '|' + it.ex] || 0), saved.length, 1);
+  const dr = U.draft[d + '|' + it.ex] || {};
+  const rows = [];
+  for (let k = 0; k < n; k++) {
+    const sv = saved[k] || null;
+    const lx = last ? (last.sets[k] || last.sets[last.sets.length - 1]) : null;
+    const pre = sv || dr[k] || (lx ? { kg: lx.kg, reps: lx.reps } : it.off ? { kg: ex.bw ? 0 : null, reps: null } : { kg: ex.bw ? (it.load != null ? it.load : (ex.extra || 0)) : it.load, reps: it.reps });
+    const key = esc(it.ex) + '-' + k;
+    rows.push(`<div class="tr-set${sv ? ' done' : ''}">
+      <span class="n">${k + 1}</span>
+      <input type="text" id="tk-${key}" data-act="tr-kg" data-x="${esc(it.ex)}" data-k="${k}" value="${trKg(pre.kg)}" inputmode="decimal" aria-label="Série ${k + 1}: carga em kg${ex.bw ? ' extra' : ''}">
+      <span class="u">${ex.bw ? '+kg' : 'kg'}</span><span class="u">×</span>
+      <input type="text" id="tp-${key}" data-act="tr-reps" data-x="${esc(it.ex)}" data-k="${k}" value="${pre.reps == null ? '' : pre.reps}" inputmode="numeric" aria-label="Série ${k + 1}: repetições">
+      <span class="u r">reps</span>
+      <input type="text" class="rir" id="ti-${key}" data-act="tr-rir" data-x="${esc(it.ex)}" data-k="${k}" value="${pre.rir == null ? '' : pre.rir}" inputmode="numeric" placeholder="RIR" aria-label="Série ${k + 1}: repetições que sobravam (opcional)">
+      <button class="btn tr-ok" data-act="${sv ? 'tr-undo' : 'tr-done'}" data-x="${esc(it.ex)}" data-k="${k}" aria-label="${sv ? 'Desfazer série ' + (k + 1) : 'Registrar série ' + (k + 1)}" aria-pressed="${!!sv}">✓</button>
+    </div>`);
+  }
+  let prog = '';
+  if (ex.track !== false) {
+    const bt = trBest(ex, saved, d), bl = last ? trBest(ex, last.sets, last.d) : null;
+    if (bt) prog = `Melhor série hoje: <b>${NF1.format(bt.v)}</b> (1RM estimado) ${bl ? trPctTxt(trPct(bt.v, bl.v)) + ' vs. última vez' : ''}`;
+    else if (bl) prog = `Última vez: ${NF1.format(bl.v)} (1RM estimado)`;
+  }
+  const nDone = saved.filter(Boolean).length;
+  const head = it.off ? '<span>Fora do plano</span>'
+    : `<span>Alvo do personal: <b>${esc(`${it.sets || '?'} × ${it.reps || '?'}${ex.bw ? (it.load ? ' · +' + fmtIn(it.load) + ' kg' : ' · peso corporal') : (it.load != null ? ' · ' + fmtIn(it.load) + ' kg' : '')}`)}</b></span>`;
+  const complete = !it.off && nDone >= (it.sets || 1);
+  return { done: nDone, total: it.off ? Math.max(nDone, 1) : (it.sets || 0), html: `<section class="tr-ex${complete ? ' complete' : ''}${it.off ? ' off' : ''}">
+    <div class="tr-ex-h"><h3><span class="tr-ord">${i + 1}</span>${esc(ex.name)}</h3><span class="tr-unit">${esc(trUnitTxt(ex))}</span></div>
+    <p class="tr-meta">${head}${last ? `<span>Última vez (${fmtDM(last.d)}): <b>${last.sets.map(x => trSetTxt(x, ex)).join(' · ')}</b></span>` : '<span>Primeira vez registrada</span>'}</p>
+    <div class="tr-sets">${rows.join('')}</div>
+    <div class="tr-foot"><span class="row"><button class="btn small" data-act="tr-add" data-x="${esc(it.ex)}">+ série</button>${it.off && !nDone ? `<button class="btn small" data-act="tr-off-rm" data-x="${esc(it.ex)}">Tirar</button>` : ''}</span><span>${prog}</span></div>
+  </section>` };
 }
 function trToday() {
   const U = S.trUi, d = U.date, t = todayStr();
   const s = S.tr.sess[d] || null;
   const plan = trPlanFor(d);
   const wd = U.wd || (s && s.wd) || trWd(d);
-  const items = (plan && plan.days && plan.days[wd]) || [];
+  const items = ((plan && plan.days && plan.days[wd]) || []).map(it => Object.assign({}, it));
+  const shown = new Set(items.map(it => it.ex));
+  /* exercícios fora do plano: os escolhidos no dia e os que têm série gravada sem estar no treino do dia */
+  for (const id of ((s && s.extras) || []).concat(Object.keys((s && s.sets) || {}))) if (!shown.has(id)) { shown.add(id); items.push({ ex: id, off: true }); }
   let h = `<div class="dnav"><h2>${esc(fmtLong(d))}</h2>
     <button class="btn small" data-act="tr-prev" aria-label="Dia anterior">‹</button>
     <input type="date" id="tr-date" data-act="tr-date" value="${d}" max="${t}" aria-label="Escolher data">
     <button class="btn small" data-act="tr-next" aria-label="Dia seguinte"${d >= t ? ' disabled' : ''}>›</button>
     ${d !== t ? '<button class="btn small" data-act="tr-today">Hoje</button>' : ''}</div>
   <div class="tr-days" role="group" aria-label="Treino do dia">${[1, 2, 3, 4, 5].map(k => `<button class="wd${k === wd ? ' sel' : ''}" data-act="tr-wd" data-k="${k}" aria-pressed="${k === wd}"><span class="wd-n">${TR_WD3[k]}</span><b>${((plan && plan.days[k]) || []).length}</b></button>`).join('')}</div>`;
-  if (!items.length) return h + `<div class="empty"><p>O plano não tem treino para ${esc(TR_WD[wd].toLowerCase())}. Escolha acima qual treino você fez.</p></div>`;
+  const pick = U.pick && U.pick.to === 'sess' ? trPicker(shown) : `<div class="row tr-add-ex"><button class="btn" data-act="tr-pick-open" data-to="sess">+ Exercício fora do plano</button></div>`;
+  if (!items.length) return h + `<div class="empty"><p>O plano não tem treino para ${esc(TR_WD[wd].toLowerCase())}. Escolha acima qual treino você fez ou adicione um exercício.</p></div>` + pick;
   let done = 0, total = 0;
-  const cards = items.map((it, i) => {
-    const ex = trCat(it.ex) || { id: it.ex, name: it.ex, unit: 'kg', track: true };
-    const saved = trSets(s, it.ex);
-    const extra = (U.extra[d + '|' + it.ex] || 0);
-    const n = Math.max((it.sets || 0) + extra, saved.length, 1);
-    const last = trLast(it.ex, d);
-    const dr = U.draft[d + '|' + it.ex] || {};
-    total += it.sets || 0; done += saved.filter(Boolean).length;
-    const rows = [];
-    for (let k = 0; k < n; k++) {
-      const sv = saved[k] || null;
-      const lx = last ? (last.sets[k] || last.sets[last.sets.length - 1]) : null;
-      const pre = sv || dr[k] || (lx ? { kg: lx.kg, reps: lx.reps } : { kg: ex.bw ? (it.load != null ? it.load : (ex.extra || 0)) : it.load, reps: it.reps });
-      const key = esc(it.ex) + '-' + k;
-      rows.push(`<div class="tr-set${sv ? ' done' : ''}">
-        <span class="n">${k + 1}</span>
-        <input type="text" id="tk-${key}" data-act="tr-kg" data-x="${esc(it.ex)}" data-k="${k}" value="${trKg(pre.kg)}" inputmode="decimal" aria-label="Série ${k + 1}: carga em kg${ex.bw ? ' extra' : ''}">
-        <span class="u">${ex.bw ? '+kg' : 'kg'}</span><span class="u">×</span>
-        <input type="text" id="tp-${key}" data-act="tr-reps" data-x="${esc(it.ex)}" data-k="${k}" value="${pre.reps == null ? '' : pre.reps}" inputmode="numeric" aria-label="Série ${k + 1}: repetições">
-        <span class="u r">reps</span>
-        <input type="text" class="rir" id="ti-${key}" data-act="tr-rir" data-x="${esc(it.ex)}" data-k="${k}" value="${pre.rir == null ? '' : pre.rir}" inputmode="numeric" placeholder="RIR" aria-label="Série ${k + 1}: repetições que sobravam (opcional)">
-        <button class="btn tr-ok" data-act="${sv ? 'tr-undo' : 'tr-done'}" data-x="${esc(it.ex)}" data-k="${k}" aria-label="${sv ? 'Desfazer série ' + (k + 1) : 'Registrar série ' + (k + 1)}" aria-pressed="${!!sv}">✓</button>
-      </div>`);
-    }
-    const target = `${it.sets || '?'} × ${it.reps || '?'}${ex.bw ? (it.load ? ' · +' + fmtIn(it.load) + ' kg' : ' · peso corporal') : (it.load != null ? ' · ' + fmtIn(it.load) + ' kg' : '')}`;
-    let prog = '';
-    if (ex.track !== false) {
-      const bt = trBest(ex, saved, d), bl = last ? trBest(ex, last.sets, last.d) : null;
-      if (bt) prog = `Melhor série hoje: <b>${NF1.format(bt.v)}</b> (1RM estimado) ${bl ? trPctTxt(trPct(bt.v, bl.v)) + ' vs. última vez' : ''}`;
-      else if (bl) prog = `Última vez: ${NF1.format(bl.v)} (1RM estimado)`;
-    }
-    const complete = saved.filter(Boolean).length >= (it.sets || 1);
-    return `<section class="tr-ex${complete ? ' complete' : ''}">
-      <div class="tr-ex-h"><h3><span class="tr-ord">${i + 1}</span>${esc(ex.name)}</h3><span class="tr-unit">${esc(trUnitTxt(ex))}</span></div>
-      <p class="tr-meta"><span>Alvo do personal: <b>${esc(target)}</b></span>${last ? `<span>Última vez (${fmtDM(last.d)}): <b>${last.sets.map(x => trSetTxt(x, ex)).join(' · ')}</b></span>` : '<span>Primeira vez registrada</span>'}</p>
-      <div class="tr-sets">${rows.join('')}</div>
-      <div class="tr-foot"><button class="btn small" data-act="tr-add" data-x="${esc(it.ex)}">+ série</button><span>${prog}</span></div>
-    </section>`;
-  });
+  const cards = items.map((it, i) => { const c = trCard(it, i, d, s, U); done += c.done; total += c.total; return c.html; });
   h += `<div class="tr-sum"><span><b>${done}</b> de ${total} séries</span><span>Treino de ${esc(TR_WD[wd].toLowerCase())}${plan ? ' · ' + esc(plan.name) : ''}</span></div>`;
-  h += cards.join('');
-  h += `<p class="hint">Os valores já preenchidos são os da última vez que você fez o exercício (ou o alvo do personal, na primeira vez). Ajuste e toque em ✓ ao terminar cada série: ela fica salva no aparelho na hora e vai para o OneDrive assim que houver internet. O RIR (repetições que ainda sobravam) é opcional.</p>`;
+  h += cards.join('') + pick;
+  h += `<p class="hint">Os valores já preenchidos são os da última vez que você fez o exercício (ou o alvo do personal, na primeira vez). Ajuste e toque em ✓ ao terminar cada série: ela fica salva no aparelho na hora e vai para o OneDrive assim que houver internet. O RIR (repetições que ainda sobravam) é opcional. Um exercício fora do plano entra no mesmo histórico dele na Evolução.</p>`;
   return h;
 }
 function trOrder() {
@@ -1910,22 +1992,90 @@ function trDetail(id) {
     ${hist.length ? `<div class="tblw"><table class="tbl" style="min-width:520px"><thead><tr><th>Data</th><th>Melhor série</th><th>1RM est.</th><th>Carga máx.</th><th>Carga total</th><th>Séries</th></tr></thead><tbody>${rows}</tbody></table></div>` : ''}
     <p class="hint">Carga total = soma de carga × repetições do dia. Ela cai quando você sobe a carga e faz menos repetições, por isso o indicador principal é o 1RM estimado.${ex.bw ? ' Neste exercício a carga inclui o seu peso mais recente registrado no Diário' + (trBodyW(todayStr()) == null ? ' (sem pesagem registrada: usando 70 kg)' : '') + '.' : ''}</p>`;
 }
+function trPlanSel() {
+  const U = S.trUi;
+  let p = U.plan && S.tr.planos.find(x => x.id === U.plan);
+  if (!p) { p = trPlanFor(todayStr()); U.plan = p ? p.id : null; }
+  return p;
+}
+function trPlanStatus(p) {
+  const cur = trPlanFor(todayStr());
+  if (cur && cur.id === p.id) return 'em uso';
+  if (p.start > todayStr()) return 'começa em ' + fmtDate(p.start);
+  return 'anterior';
+}
 function trPlanView() {
-  const p = trPlanFor(todayStr());
-  const days = [1, 2, 3, 4, 5, 6, 7].filter(k => (p.days[k] || []).length);
-  return `<div class="ev-h"><h2>${esc(p.name)}</h2><span class="small-note">desde ${fmtDate(p.start)}</span></div>
-  <div class="tr-plan">${days.map(k => `<div><h3>${TR_WD[k]}</h3>
-    <div class="tr-prow head"><span>Exercício</span><span class="unit">Unidade</span><span class="num">Séries</span><span class="num">Reps</span><span class="num">Carga</span></div>
-    ${p.days[k].map((it, i) => { const ex = trCat(it.ex) || { name: it.ex, unit: '' }; const ds = `data-p="${esc(p.id)}" data-w="${k}" data-i="${i}"`; return `<div class="tr-prow">
+  const U = S.trUi, p = trPlanSel();
+  if (!p) return trNewPlanPanel(true);
+  const plans = S.tr.planos.slice().sort((a, b) => (b.start || '').localeCompare(a.start || ''));
+  const days = [1, 2, 3, 4, 5].concat([6, 7].filter(k => (p.days[k] || []).length));
+  const used = Object.values(S.tr.sess).some(s => s.plano === p.id);
+  const sel = plans.length > 1 ? `<label class="f tr-psel" for="tr-plan-sel">Plano<select id="tr-plan-sel" data-act="tr-plan-sel">${plans.map(x => `<option value="${esc(x.id)}"${x.id === p.id ? ' selected' : ''}>${esc(x.name)} · ${esc(trPlanStatus(x))}</option>`).join('')}</select></label>` : '';
+  const dayHtml = k => {
+    const its = p.days[k] || [];
+    const pickHere = U.pick && U.pick.to === 'plan' && U.pick.p === p.id && U.pick.w === k;
+    return `<div><h3>${TR_WD[k]}</h3>
+    ${its.length ? `<div class="tr-prow head"><span>Exercício</span><span class="unit">Unidade</span><span class="num">Séries</span><span class="num">Reps</span><span class="num">Carga</span><span></span></div>` : '<p class="hint">Sem exercícios neste dia.</p>'}
+    ${its.map((it, i) => { const ex = trCat(it.ex) || { name: it.ex, unit: '' }; const ds = `data-p="${esc(p.id)}" data-w="${k}" data-i="${i}"`; return `<div class="tr-prow">
       <input type="text" id="pn-${k}-${i}" data-act="tr-pl-name" data-x="${esc(it.ex)}" value="${esc(ex.name)}" aria-label="Nome do exercício">
       <span class="unit small-note">${esc(trUnitTxt(ex))}</span>
       <input type="text" class="num" id="ps-${k}-${i}" data-act="tr-pl" data-f="sets" ${ds} value="${it.sets == null ? '' : it.sets}" inputmode="numeric" aria-label="Séries">
       <input type="text" class="num" id="pr-${k}-${i}" data-act="tr-pl" data-f="reps" ${ds} value="${it.reps == null ? '' : it.reps}" inputmode="numeric" aria-label="Repetições">
       <input type="text" class="num" id="pl-${k}-${i}" data-act="tr-pl" data-f="load" ${ds} value="${trKg(it.load)}" inputmode="decimal" aria-label="Carga">
-    </div>`; }).join('')}</div>`).join('')}</div>
-  <p class="hint">Mudar o nome de um exercício muda em todos os dias em que ele aparece, e o histórico continua o mesmo. Quando o personal trocar o treino, importe o plano novo: o histórico de cada exercício que se repetir continua.</p>
-  <div class="row" style="margin-top:14px"><button class="btn" data-act="tr-backup">${S.flash === 'tr-backup' ? 'Backup baixado' : 'Baixar backup do treino (JSON)'}</button>${S.trUi.imp ? '' : '<button class="btn" data-act="tr-imp-open">Importar plano novo</button>'}</div>
-  ${S.trUi.imp ? trImportPanel() : ''}`;
+      <span class="tr-mv"><button class="btn small" data-act="tr-pl-up" ${ds} aria-label="Subir"${i ? '' : ' disabled'}>↑</button><button class="btn small" data-act="tr-pl-dn" ${ds} aria-label="Descer"${i < its.length - 1 ? '' : ' disabled'}>↓</button><button class="btn small" data-act="tr-pl-rm" ${ds} aria-label="Tirar do plano">✕</button></span>
+    </div>`; }).join('')}
+    ${pickHere ? trPicker(new Set(its.map(it => it.ex))) : `<button class="btn small tr-pl-add" data-act="tr-pick-open" data-to="plan" data-p="${esc(p.id)}" data-w="${k}">+ exercício</button>`}</div>`;
+  };
+  return `${sel}
+  <div class="tr-plan-h">
+    <label class="f" for="tr-plan-name">Nome do plano<input type="text" id="tr-plan-name" data-act="tr-plan-name" value="${esc(p.name)}"></label>
+    <label class="f" for="tr-plan-start">Começa em<input type="date" id="tr-plan-start" data-act="tr-plan-start" value="${esc(p.start)}"></label>
+    <span class="small-note">${esc(trPlanStatus(p))}</span>
+  </div>
+  <div class="tr-plan">${days.map(dayHtml).join('')}</div>
+  <p class="hint">Mudar o nome de um exercício muda em todos os dias e planos em que ele aparece, e o histórico continua o mesmo. Tirar um exercício do plano não apaga as séries já registradas. O plano que vale num dia é o de data de início mais recente até aquele dia.</p>
+  <div class="row" style="margin-top:14px">
+    ${U.np ? '' : '<button class="btn" data-act="tr-np-open">Novo plano no app</button>'}
+    ${U.imp ? '' : '<button class="btn" data-act="tr-imp-open">Importar plano de arquivo</button>'}
+    <button class="btn" data-act="tr-backup">${S.flash === 'tr-backup' ? 'Backup baixado' : 'Baixar backup do treino (JSON)'}</button>
+    ${used ? '' : (U.delPlan === p.id ? `<button class="btn" data-act="tr-plan-del" data-p="${esc(p.id)}" style="color:var(--crit)">Confirmar: apagar “${esc(p.name)}”</button>` : `<button class="btn" data-act="tr-plan-del0" data-p="${esc(p.id)}">Apagar este plano</button>`)}
+  </div>
+  ${U.np ? trNewPlanPanel(false) : ''}
+  ${U.imp ? trImportPanel() : ''}`;
+}
+function trNewPlanPanel(empty) {
+  const U = S.trUi;
+  const np = U.np || (U.np = { name: '', start: trNextMonday(), copy: !empty, err: '' });
+  const cur = trPlanFor(todayStr());
+  return `<div class="panel" style="max-width:640px;margin-top:14px"><h3>Novo plano de treino</h3>
+    <label class="f" for="tr-np-name">Nome<input type="text" id="tr-np-name" data-act="tr-np-name" value="${esc(np.name)}" placeholder="Ex.: Treino do personal · fev/2027"></label>
+    <label class="f" for="tr-np-start">Começa em<input type="date" id="tr-np-start" data-act="tr-np-start" value="${esc(np.start)}"></label>
+    ${cur ? `<label class="tr-chk"><input type="checkbox" id="tr-np-copy" data-act="tr-np-copy"${np.copy ? ' checked' : ''}> Começar com uma cópia de “${esc(cur.name)}”</label>` : ''}
+    ${np.err ? `<p class="hint" style="color:var(--crit)">${esc(np.err)}</p>` : ''}
+    <div class="row"><button class="btn primary" data-act="tr-np-go">Criar plano</button>${S.tr.planos.length ? '<button class="btn" data-act="tr-np-cancel">Cancelar</button>' : ''}</div>
+    <p class="hint">Até a data de início, o Registrar continua usando o plano atual. Você pode montar o plano novo com calma antes.</p>
+  </div>`;
+}
+function trLib() {
+  const U = S.trUi, q = normTxt((U.libQ || '').trim());
+  const list = trCatSorted().filter(e => !q || normTxt(e.name).includes(q));
+  const rows = list.map(e => {
+    const u = trUsage(e.id), id = esc(e.id);
+    const where = u.pl.map(x => (S.tr.planos.length > 1 ? x.p.name + ': ' : '') + x.ds.map(k => TR_WD3[k]).join(', ')).join(' · ');
+    return `<div class="tr-lrow">
+      <input type="text" id="ln-${id}" data-act="tr-lib-name" data-x="${id}" value="${esc(e.name)}" aria-label="Nome do exercício">
+      <select id="lb-${id}" data-act="tr-lib-bw" data-x="${id}" aria-label="Tipo de carga"><option value="0"${e.bw ? '' : ' selected'}>Carga em kg</option><option value="1"${e.bw ? ' selected' : ''}>Peso corporal + kg</option></select>
+      <label class="tr-chk"><input type="checkbox" id="lt-${id}" data-act="tr-lib-track" data-x="${id}"${e.track !== false ? ' checked' : ''}> Evolução</label>
+      <span class="small-note">${u.n ? u.n + (u.n === 1 ? ' sessão' : ' sessões') : 'sem registros'}${where ? ' · ' + esc(where) : ''}</span>
+      ${!u.n && !u.pl.length ? `<button class="btn small" data-act="tr-lib-rm" data-x="${id}" aria-label="Apagar ${esc(e.name)}">✕</button>` : '<span></span>'}
+    </div>`;
+  }).join('');
+  const nw = U.pick && U.pick.to === 'lib';
+  return `<div class="ev-h"><h2>Biblioteca de exercícios</h2><span class="small-note">${S.tr.cat.length} exercícios</span></div>
+    <div class="row tr-lib-top"><input type="text" id="tr-lib-q" data-act="tr-lib-q" value="${esc(U.libQ || '')}" placeholder="Buscar" aria-label="Buscar exercício" autocomplete="off">${nw ? '' : '<button class="btn" data-act="tr-lib-new">+ Exercício novo</button>'}</div>
+    ${nw ? trPicker(new Set()) : ''}
+    <div class="tr-lib">${rows || '<p class="hint">Nenhum exercício com esse nome.</p>'}</div>
+    <p class="hint">A biblioteca guarda todos os exercícios: os do plano, os que você fizer fora dele e os de planos antigos. Cada um tem o seu histórico. “Peso corporal + kg” soma o seu peso mais recente do Diário à carga extra no cálculo do 1RM; mudar isso num exercício que já tem registros muda também os números antigos dele. Só dá para apagar um exercício sem registros e fora dos planos.</p>`;
 }
 function trImportPanel() {
   const im = S.trUi.imp || { data: null, err: '' };
@@ -1933,7 +2083,7 @@ function trImportPanel() {
   return `<div class="panel" style="max-width:640px;margin-top:14px"><h3>Importar plano de treino</h3>
     <label class="f" for="tr-imp-file">Arquivo .json<input type="file" id="tr-imp-file" data-act="tr-imp-file" accept=".json,application/json"></label>
     ${im.err ? `<p class="hint" style="color:var(--crit)">${esc(im.err)}</p>` : ''}
-    ${d ? `<p class="hint">“${esc(d.plano.name)}”, a partir de ${fmtDate(d.plano.start)}: ${Object.keys(d.plano.days).map(k => TR_WD3[k] + ' ' + d.plano.days[k].length).join(' · ')} exercícios, ${d.catalogo.length} no catálogo. Exercícios que já existem mantêm o histórico.</p>
+    ${d ? `<p class="hint">“${esc(d.plano.name)}”, a partir de ${fmtDate(d.plano.start)}: ${Object.keys(d.plano.days).map(k => TR_WD3[k] + ' ' + d.plano.days[k].length).join(' · ')} exercícios, ${d.catalogo.length} no catálogo. Exercícios que já existem na biblioteca mantêm o histórico.</p>
       <div class="row"><button class="btn primary" data-act="tr-imp-go">Importar</button>${S.tr.planos.length ? '<button class="btn" data-act="tr-imp-cancel">Cancelar</button>' : ''}</div>` : ''}
   </div>`;
 }
@@ -1952,14 +2102,34 @@ function trInputs(ex, k) {
   const kg = num(g('tk')), reps = num(g('tp')), rir = num(g('ti'));
   return { kg: kg == null ? null : Math.round(kg * 100) / 100, reps: reps == null ? null : Math.round(reps), rir: rir == null ? null : Math.round(rir) };
 }
+function trSaveCat() { queueSave('treino/catalogo', { list: S.tr.cat }); }
+function trSavePlan(p) { queueSave('treino/planos/' + p.id, p); }
+/* coloca o exercício escolhido no treino do dia ou no dia do plano */
+function trPickApply(id) {
+  const U = S.trUi, P = U.pick; if (!P) return;
+  if (P.to === 'sess') {
+    const s = trSess(U.date), p = trPlanFor(U.date);
+    if (!s.plano) s.plano = p ? p.id : null;
+    if (!s.wd) s.wd = U.wd || trWd(U.date);
+    s.extras = (s.extras || []).filter(x => x !== id).concat([id]);
+    trSave(U.date);
+  } else if (P.to === 'plan') {
+    const p = S.tr.planos.find(x => x.id === P.p); if (!p) return;
+    const arr = p.days[P.w] || (p.days[P.w] = []);
+    const last = trLast(id, '9999-12-31');
+    arr.push({ ex: id, sets: 3, reps: last ? last.sets[0].reps : 10, load: last ? last.sets[0].kg : null });
+    trSavePlan(p);
+  }
+  U.pick = null;
+}
 function trClick(a, ds) {
   const U = S.trUi;
   switch (a) {
-    case 'tr-sub': U.sub = ds.k; U.ex = null; U.imp = null; break;
-    case 'tr-prev': U.date = addDays(U.date, -1); U.wd = null; break;
-    case 'tr-next': if (U.date < todayStr()) U.date = addDays(U.date, 1); U.wd = null; break;
-    case 'tr-today': U.date = todayStr(); U.wd = null; break;
-    case 'tr-wd': { U.wd = +ds.k; const s = S.tr.sess[U.date]; if (s && s.wd !== U.wd) { s.wd = U.wd; if (Object.keys(s.sets).length) trSave(U.date); } break; }
+    case 'tr-sub': U.sub = ds.k; U.ex = null; U.imp = null; U.pick = null; U.np = null; U.delPlan = null; break;
+    case 'tr-prev': U.date = addDays(U.date, -1); U.wd = null; U.pick = null; break;
+    case 'tr-next': if (U.date < todayStr()) U.date = addDays(U.date, 1); U.wd = null; U.pick = null; break;
+    case 'tr-today': U.date = todayStr(); U.wd = null; U.pick = null; break;
+    case 'tr-wd': { U.wd = +ds.k; const s = S.tr.sess[U.date]; if (s && s.wd !== U.wd) { s.wd = U.wd; if (Object.keys(s.sets).length || (s.extras || []).length) trSave(U.date); } break; }
     case 'tr-done': {
       const x = trInputs(ds.x, +ds.k);
       if (x.reps == null || x.reps < 1) { const el = document.getElementById('tp-' + ds.x + '-' + ds.k); if (el) el.focus(); return false; }
@@ -1975,12 +2145,65 @@ function trClick(a, ds) {
       const s = S.tr.sess[U.date]; const arr = s && s.sets[ds.x]; if (!arr) break;
       const old = arr[+ds.k];
       (U.draft[U.date + '|' + ds.x] || (U.draft[U.date + '|' + ds.x] = {}))[+ds.k] = old;
-      arr[+ds.k] = null; trSave(U.date); break;
+      arr[+ds.k] = null;
+      /* exercício fora do plano continua na tela depois de desfazer a última série */
+      const plan = trPlanFor(U.date), wd = U.wd || s.wd || trWd(U.date);
+      if (!((plan && plan.days[wd]) || []).some(it => it.ex === ds.x) && !(s.extras || []).includes(ds.x)) s.extras = (s.extras || []).concat([ds.x]);
+      trSave(U.date); break;
     }
     case 'tr-add': U.extra[U.date + '|' + ds.x] = (U.extra[U.date + '|' + ds.x] || 0) + 1; break;
+    case 'tr-off-rm': { const s = S.tr.sess[U.date]; if (!s || trSets(s, ds.x).some(Boolean)) break; s.extras = (s.extras || []).filter(x => x !== ds.x); trSave(U.date); break; }
+    case 'tr-pick-open': U.pick = { to: ds.to, p: ds.p || null, w: ds.w ? +ds.w : null, q: '', nw: null }; U.imp = null; U.np = null; break;
+    case 'tr-pick-close': U.pick = null; break;
+    case 'tr-pick': trPickApply(ds.x); break;
+    case 'tr-nw-open': if (U.pick) U.pick.nw = { name: U.pick.q.trim(), bw: false, track: true, err: '' }; break;
+    case 'tr-nw-back': if (U.pick) U.pick.nw = null; break;
+    case 'tr-nw-go': {
+      const P = U.pick, nw = P && P.nw; if (!nw) break;
+      const el = document.getElementById('tr-nw-name'); if (el) nw.name = el.value;
+      const name = nw.name.trim();
+      if (!name) { nw.err = 'Dê um nome ao exercício.'; break; }
+      const dup = S.tr.cat.find(e => normTxt(e.name) === normTxt(name));
+      if (dup) { nw.err = `“${dup.name}” já está na biblioteca. Busque por ele na lista.`; break; }
+      const ex = trNewEx(nw);
+      if (P.to === 'lib') U.pick = null; else trPickApply(ex.id);
+      break;
+    }
+    case 'tr-lib-new': U.pick = { to: 'lib', q: '', nw: { name: '', bw: false, track: true, err: '' } }; break;
+    case 'tr-lib-rm': {
+      const u = trUsage(ds.x); if (u.n || u.pl.length) break;
+      S.tr.cat = S.tr.cat.filter(e => e.id !== ds.x); queueSave('treino/catalogo', { list: S.tr.cat }, 0); break;
+    }
+    case 'tr-pl-up': case 'tr-pl-dn': case 'tr-pl-rm': {
+      const p = S.tr.planos.find(x => x.id === ds.p), arr = p && p.days[ds.w], i = +ds.i; if (!arr || !arr[i]) break;
+      if (a === 'tr-pl-rm') arr.splice(i, 1);
+      else { const j = a === 'tr-pl-up' ? i - 1 : i + 1; if (j < 0 || j >= arr.length) break; [arr[i], arr[j]] = [arr[j], arr[i]]; }
+      trSavePlan(p); break;
+    }
+    case 'tr-np-open': U.np = { name: '', start: trNextMonday(), copy: true, err: '' }; U.imp = null; U.pick = null; break;
+    case 'tr-np-cancel': U.np = null; break;
+    case 'tr-np-go': {
+      const np = U.np; if (!np) break;
+      const el = document.getElementById('tr-np-name'); if (el) np.name = el.value;
+      if (!np.name.trim()) { np.err = 'Dê um nome ao plano.'; break; }
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(np.start || '')) { np.err = 'Escolha a data de início.'; break; }
+      if (S.tr.planos.some(x => x.start === np.start)) { np.err = 'Já existe um plano começando nesse dia. Escolha outra data.'; break; }
+      const cur = trPlanFor(todayStr());
+      let id = 'plano-' + np.start, n = 2; while (S.tr.planos.some(x => x.id === id)) id = 'plano-' + np.start + '-' + (n++);
+      const days = np.copy && cur ? clone(cur.days) : { 1: [], 2: [], 3: [], 4: [], 5: [] };
+      const p = { id, name: np.name.trim(), start: np.start, days };
+      S.tr.planos.push(p); queueSave('treino/planos/' + id, p, 0);
+      U.np = null; U.plan = id; U.sub = 'plano'; window.scrollTo(0, 0); break;
+    }
+    case 'tr-plan-del0': U.delPlan = ds.p; break;
+    case 'tr-plan-del': {
+      if (U.delPlan !== ds.p || Object.values(S.tr.sess).some(s => s.plano === ds.p)) { U.delPlan = null; break; }
+      S.tr.planos = S.tr.planos.filter(x => x.id !== ds.p); queueDelete('treino/planos/' + ds.p);
+      U.delPlan = null; U.plan = null; break;
+    }
     case 'tr-ex': U.ex = ds.x; window.scrollTo(0, 0); break;
     case 'tr-ex-back': U.ex = null; break;
-    case 'tr-imp-open': U.imp = { data: null, err: '' }; break;
+    case 'tr-imp-open': U.imp = { data: null, err: '' }; U.np = null; U.pick = null; break;
     case 'tr-imp-cancel': U.imp = null; break;
     case 'tr-imp-go': {
       const d = U.imp && U.imp.data; if (!d) break;
@@ -1994,7 +2217,7 @@ function trClick(a, ds) {
       const j = S.tr.planos.findIndex(x => x.id === pl.id);
       if (j >= 0) S.tr.planos[j] = pl; else S.tr.planos.push(pl);
       queueSave('treino/planos/' + pl.id, pl, 0);
-      U.imp = null; U.sub = 'hoje'; break;
+      U.imp = null; U.plan = null; U.sub = 'hoje'; break;
     }
     case 'tr-backup': {
       const txt = JSON.stringify({ exportado: new Date().toISOString(), catalogo: S.tr.cat, planos: S.tr.planos, sessoes: S.tr.sess }, null, 1);
@@ -2010,6 +2233,14 @@ function trClick(a, ds) {
   }
   return true;
 }
+/* digitação que redesenha a lista (busca) ou só guarda o texto (nomes novos) */
+function trInput(el) {
+  const U = S.trUi, a = el.dataset.act;
+  if (a === 'tr-pick-q' && U.pick) { U.pick.q = el.value; render(); }
+  else if (a === 'tr-lib-q') { U.libQ = el.value; render(); }
+  else if (a === 'tr-nw-name' && U.pick && U.pick.nw) U.pick.nw.name = el.value;
+  else if (a === 'tr-np-name' && U.np) U.np.name = el.value;
+}
 function trChange(a, ds, v, el) {
   const U = S.trUi;
   if (a === 'tr-imp-file') {
@@ -2017,7 +2248,7 @@ function trChange(a, ds, v, el) {
     f.text().then(txt => { U.imp = Object.assign({ data: null, err: '' }, trParse(txt)); render(); });
     return;
   }
-  if (a === 'tr-date') { if (v) { U.date = v > todayStr() ? todayStr() : v; U.wd = null; } scheduleRender(0); return; }
+  if (a === 'tr-date') { if (v) { U.date = v > todayStr() ? todayStr() : v; U.wd = null; U.pick = null; } scheduleRender(0); return; }
   if (a === 'tr-kg' || a === 'tr-reps' || a === 'tr-rir') {
     const k = +ds.k, f = a === 'tr-kg' ? 'kg' : a === 'tr-reps' ? 'reps' : 'rir';
     let n = num(v); if (n != null) n = f === 'kg' ? Math.round(n * 100) / 100 : Math.round(n);
@@ -2031,11 +2262,26 @@ function trChange(a, ds, v, el) {
     const p = S.tr.planos.find(x => x.id === ds.p), it = p && p.days[ds.w] && p.days[ds.w][+ds.i];
     if (!it) return;
     let n = num(v); if (n != null && ds.f !== 'load') n = Math.max(1, Math.round(n));
-    it[ds.f] = n; queueSave('treino/planos/' + p.id, p); scheduleRender(250); return;
+    it[ds.f] = n; trSavePlan(p); scheduleRender(250); return;
   }
-  if (a === 'tr-pl-name') {
+  if (a === 'tr-pl-name' || a === 'tr-lib-name') {
     const ex = trCat(ds.x); if (!ex || !v.trim()) { scheduleRender(0); return; }
-    ex.name = v.trim(); queueSave('treino/catalogo', { list: S.tr.cat }); scheduleRender(250); return;
+    ex.name = v.trim(); trSaveCat(); scheduleRender(250); return;
+  }
+  if (a === 'tr-lib-bw') { const ex = trCat(ds.x); if (!ex) return; ex.bw = v === '1'; ex.unit = ex.bw ? 'kg extra' : (ex.unit === 'kg extra' ? 'kg' : ex.unit); trSaveCat(); scheduleRender(0); return; }
+  if (a === 'tr-lib-track') { const ex = trCat(ds.x); if (!ex) return; ex.track = !!el.checked; trSaveCat(); scheduleRender(0); return; }
+  if (a === 'tr-nw-bw' && U.pick && U.pick.nw) { U.pick.nw.bw = !!el.checked; return; }
+  if (a === 'tr-nw-track' && U.pick && U.pick.nw) { U.pick.nw.track = !!el.checked; return; }
+  if (a === 'tr-nw-name' && U.pick && U.pick.nw) { U.pick.nw.name = v; return; }
+  if (a === 'tr-np-name' && U.np) { U.np.name = v; return; }
+  if (a === 'tr-np-start' && U.np) { U.np.start = v; return; }
+  if (a === 'tr-np-copy' && U.np) { U.np.copy = !!el.checked; return; }
+  if (a === 'tr-plan-sel') { U.plan = v; U.pick = null; U.delPlan = null; scheduleRender(0); return; }
+  if (a === 'tr-plan-name') { const p = trPlanSel(); if (p && v.trim()) { p.name = v.trim(); trSavePlan(p); } scheduleRender(250); return; }
+  if (a === 'tr-plan-start') {
+    const p = trPlanSel();
+    if (p && /^\d{4}-\d{2}-\d{2}$/.test(v) && !S.tr.planos.some(x => x !== p && x.start === v)) { p.start = v; trSavePlan(p); }
+    scheduleRender(0); return;
   }
 }
 function onClick(e) {
@@ -2263,6 +2509,7 @@ function onChange(e) {
 }
 function onInput(e) {
   const el = e.target;
+  if (el.dataset && el.dataset.act && el.dataset.act.slice(0, 3) === 'tr-') { trInput(el); return; }
   if (el.dataset && el.dataset.act === 'food-q') { S.foodQ = el.value; render(); }
   else if (el.dataset && el.dataset.act === 'taco-q' && S.taco) { S.taco.q = el.value; render(); }
   else if (el.dataset && el.dataset.act === 'nf-f' && S.nf) S.nf[el.dataset.k] = el.value;
