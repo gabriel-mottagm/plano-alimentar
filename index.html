@@ -1862,10 +1862,12 @@ function trSpark(hist, W, H, pad) {
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${path}" style="fill:none;stroke:var(--ink);stroke-width:1.6;vector-effect:non-scaling-stroke"/><circle cx="${x(li)}" cy="${y(hist[li].best.v)}" r="2.6" style="fill:var(--ink)"/></svg>`;
 }
 function trEvo() {
-  const rows = [];
+  const rows = [], pl = trPlanFor(todayStr()), inPlan = new Set();
+  if (pl) for (const k in pl.days) for (const it of pl.days[k]) inPlan.add(it.ex);
   for (const id of trOrder()) {
     const ex = trCat(id); if (!ex || ex.track === false) continue;
     const hist = trHist(id);
+    if (!hist.length && !inPlan.has(id)) continue;
     if (!hist.length) { rows.push(`<button class="tr-row" data-act="tr-ex" data-x="${esc(id)}"><span class="nm">${esc(ex.name)}<small>sem registros ainda</small></span><span></span><span class="vl">—</span></button>`); continue; }
     const last = hist[hist.length - 1], prev = hist.length > 1 ? hist[hist.length - 2] : null;
     const old = hist.filter(x => x.d <= addDays(last.d, -28)).slice(-1)[0] || null;
